@@ -8,8 +8,19 @@ dotenv.config();
 
 const servidor = express();
 
+// Configuración CORS
+const origenesPermitidos = [
+    "http://localhost:5173",
+    "https://strea-frontend.vercel.app"
+];
+
 servidor.use((request, response, next) => {
-    response.setHeader("Access-Control-Allow-Origin", "http://localhost:5173");
+    const origen = request.headers.origin;
+
+    if (origenesPermitidos.includes(origen)) {
+        response.setHeader("Access-Control-Allow-Origin", origen);
+    }
+
     response.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
     response.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
 
@@ -34,8 +45,6 @@ servidor.get("/", (request, response) => {
 servidor.use("/api/movies", movieRoutes);
 
 // Middleware para rutas no encontradas (404)
-
-
 servidor.use(noEncontrado);
 
 // Middleware para errores del servidor (500)
