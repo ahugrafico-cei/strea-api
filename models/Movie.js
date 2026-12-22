@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const movieSchema = new mongoose.Schema({
@@ -14,6 +13,10 @@ const movieSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    description: {
+        type: String,
+        default: ""
+    },
     watched: {
         type: Boolean,
         required: true,
@@ -22,6 +25,10 @@ const movieSchema = new mongoose.Schema({
     userId: {
         type: String,
         required: true
+    },
+    poster: {
+        type: String,
+        default: ""
     }
 });
 
