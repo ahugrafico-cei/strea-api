@@ -1,28 +1,83 @@
-### GET - Obtener todas las películas
-GET https://strea-api.vercel.app/api/movies
+@baseUrl = http://localhost:4000
 
-### GET - Obtener una película por ID (Dune)
-GET https://strea-api.vercel.app/api/movies/6ae4acc2648ec7fce27f0ce1
+# ID de una película que pertenezca a Alfredo.
+# Sustituir por un ID real obtenido en la petición 2.
+@movieId = 6b34240b0a897cfce56abeca
 
-### POST - Crear una película
-POST https://strea-api.vercel.app/api/movies
+
+### 1. INICIAR SESIÓN - USUARIO PRINCIPAL
+# @name iniciarSesion
+POST {{baseUrl}}/api/users/login
 Content-Type: application/json
 
 {
-    "title": "Avatar - Prueba PEC",
-    "year": 2009,
-    "genre": "Ciencia ficción",
-    "watched": false,
-    "userId": "user_001"
+    "email": "alfredo@strea.com",
+    "password": "Strea2027!"
 }
 
-### PUT - Actualizar una película (Interstellar)
-PUT https://strea-api.vercel.app/api/movies/6ae4acc2648ec7fce27f0ce2
+###
+
+### 2. OBTENER TODAS LAS PELÍCULAS - USUARIO PRINCIPAL
+# @name obtenerPeliculasUsuario1
+GET {{baseUrl}}/api/movies
+Authorization: Bearer {{iniciarSesion.response.body.token}}
+
+###
+
+### 3. OBTENER UNA PELÍCULA POR ID - USUARIO PRINCIPAL
+GET {{baseUrl}}/api/movies/{{movieId}}
+Authorization: Bearer {{iniciarSesion.response.body.token}}
+
+###
+
+### 4. REGISTRAR SEGUNDO USUARIO
+# @name registrarUsuario2
+POST {{baseUrl}}/api/users/register
+Content-Type: application/json
+
+{
+    "name": "Usuario Prueba 2",
+    "email": "usuario2@strea.com",
+    "password": "Strea2027!"
+}
+
+###
+
+### 5. INICIAR SESIÓN - SEGUNDO USUARIO
+# @name iniciarSesionUsuario2
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{
+    "email": "usuario2@strea.com",
+    "password": "Strea2027!"
+}
+
+###
+
+### 6. OBTENER PELÍCULAS - SEGUNDO USUARIO
+GET {{baseUrl}}/api/movies
+Authorization: Bearer {{iniciarSesionUsuario2.response.body.token}}
+
+###
+
+### 7. INTENTAR ACCEDER A UNA PELÍCULA DE ALFREDO
+GET {{baseUrl}}/api/movies/{{movieId}}
+Authorization: Bearer {{iniciarSesionUsuario2.response.body.token}}
+
+###
+
+### 8. INTENTAR MODIFICAR UNA PELÍCULA DE ALFREDO
+PUT {{baseUrl}}/api/movies/{{movieId}}
+Authorization: Bearer {{iniciarSesionUsuario2.response.body.token}}
 Content-Type: application/json
 
 {
     "watched": true
 }
 
-### DELETE - Eliminar una película
-DELETE https://strea-api.vercel.app/api/movies/6b006d01feb3f1b2df12ff6f
+###
+
+### 9. INTENTAR ELIMINAR UNA PELÍCULA DE ALFREDO
+DELETE {{baseUrl}}/api/movies/{{movieId}}
+Authorization: Bearer {{iniciarSesionUsuario2.response.body.token}}

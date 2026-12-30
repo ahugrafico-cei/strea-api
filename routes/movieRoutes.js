@@ -8,21 +8,25 @@ import {
     eliminarPelicula
 } from "../controllers/movieController.js";
 
+import { protegerRuta } from "../middlewares/authMiddleware.js";
+
 const router = express.Router();
 
-// Obtener todas las películas
-router.get("/", obtenerPeliculas);
+// Todas las operaciones requieren autenticación.
 
-// Obtener una película por ID
-router.get("/:id", obtenerPelicula);
+// Consultar todas las películas del usuario.
+router.get("/", protegerRuta, obtenerPeliculas);
 
-// Crear una película
-router.post("/", crearPelicula);
+// Consultar una película por ID.
+router.get("/:id", protegerRuta, obtenerPelicula);
 
-// Actualizar una película
-router.put("/:id", actualizarPelicula);
+// Crear una película.
+router.post("/", protegerRuta, crearPelicula);
 
-// Eliminar una película
-router.delete("/:id", eliminarPelicula);
+// Actualizar una película.
+router.put("/:id", protegerRuta, actualizarPelicula);
+
+// Eliminar una película.
+router.delete("/:id", protegerRuta, eliminarPelicula);
 
 export default router;
